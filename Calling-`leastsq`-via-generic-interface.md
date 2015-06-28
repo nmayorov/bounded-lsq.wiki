@@ -3,8 +3,9 @@ The least-squares algorithm from MINPACK wrapped by `scipy.optimize.leastsq` are
 My idea is to try unify algorithm as much as possible. I suggest to expose all common parameters to the interface and make usage of `options` almost unnecessary:
 
 ```Python
-least_squares(fun, x0, bounds=(None, None), method=None, jac='2-point', ftol=EPS**0,5 xtol=EPS**0.5, 
-              gtol=EPS**0.5, max_nfev=None, scaling=1.0, diff_step=None, args=(), kwargs={}, options={})
+least_squares(fun, x0, bounds=(None, None), method=None, jac='2-point',
+              ftol=EPS**0,5 xtol=EPS**0.5, gtol=EPS**0.5, max_nfev=None,
+              scaling=1.0, diff_step=None, args=(), kwargs={}, options={})
 ```
 
 Here are some explanations: 
