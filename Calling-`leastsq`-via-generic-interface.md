@@ -1,6 +1,6 @@
 The least-squares algorithm from MINPACK wrapped by `scipy.optimize.leastsq` are very well designed and efficient. It's quite hard to reach their average performance (in terms of nfev) as they contain a lot of small witty tricks. So it's desirable to allow calling it from our general interface `least_squares`, let's call it 'lm' (Levenberg-Marquardt). But it comes with the cost of incompatibility and inconsistency.
 
-My idea is to try unify algorithm as much as possible. I suggest to expose all common parameters to the interface and make usage of `options` almost unnecessary:
+My idea is to try unify algorithms as much as possible. I suggest to expose all common parameters to the interface and make usage of `options` almost unnecessary:
 
 ```Python
 least_squares(fun, x0, bounds=(None, None), method=None, jac='2-point',
