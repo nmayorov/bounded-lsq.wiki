@@ -4,7 +4,7 @@ My idea is to try unify algorithms as much as possible. I suggest to expose all 
 
 ```Python
 least_squares(fun, x0, bounds=(None, None), method='trf', jac='2-point',
-              ftol=EPS**0,5 xtol=EPS**0.5, gtol=EPS**0.5, max_nfev=None,
+              ftol=EPS**0.5 xtol=EPS**0.5, gtol=EPS**0.5, max_nfev=None,
               scaling=None, diff_step=None, args=(), kwargs={}, options={})
 ```
 
