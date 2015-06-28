@@ -3,17 +3,17 @@ The least-squares algorithm from MINPACK wrapped by `scipy.optimize.leastsq` are
 My idea is to try unify algorithms as much as possible. I suggest to expose all common parameters to the interface and make usage of `options` almost unnecessary:
 
 ```Python
-least_squares(fun, x0, bounds=(None, None), method=None, jac='2-point',
+least_squares(fun, x0, bounds=(None, None), method='trf', jac='2-point',
               ftol=EPS**0,5 xtol=EPS**0.5, gtol=EPS**0.5, max_nfev=None,
               scaling=1.0, diff_step=None, args=(), kwargs=None, options=None)
 ```
 
-**Nikolay**: When we discussed `approx_derivative` we agreed that usage of `{}` as default is fine. Although I advocated to use `None` :) Overall I don't mind both variants. Let's settle it to `None`.
+Default parameters for `kwargs` and `options` might be `{}` or `None`. Either way is fine.
 
 Here are some explanations: 
 
 0. The signature of `fun`is `fun(x, *args, **kwargs)`. Ditto for `jac`, when it's a callable.
-1. `method=None` assumes auto-selection of the appropriate method among `['tff', 'dogbox', 'lm']`. Default is 'trf'. **Nikolay**: I thought of more intelligent method selection. Now we can indeed set `method='trf'`. But I suggest to change it to `method='auto'` later.
+1. `method='trf'`, other options are 'dogbox' and 'lm'. When we extend algorithms to work with sparse inputs, then we will introduce method selection logic and change default to `method='auto'`.
 2. `jac='2-point'` suggests usage of 2-point numerical approximation of Jacobian, another options is '3-point'. For `leastsq` '3-point' and '2-point' will work the same way (perhaps with the warning about that). Allowed values are '2-point', '3-point' or a callable.
 3. `max_nfev=None` suggests default value for each algorithm.
 4. `scaling=1.0` determines variables scaling. MINPACK calls this parameter as `diag` and it is reciprocal to my `scaling`, i. e. `diag = 1 / scaling`. I think it's nice unifying approach, we need just to compute `diag` before calling MINPACK. And `scaling='auto'` is equivalent to `diag=None`. Note that the default is 1.0 (no scaling, as appropriate for bounded problems), unlike `leastsq` where the default is to scale. 
