@@ -10,7 +10,7 @@ least_squares(fun, x0, bounds=(None, None), method=None, jac='2-point',
 
 Here are some explanations: 
 
-0. The signature of `fun`is `fun(x, *arts, **kwargs)`. Ditto for `jac`, when it's a callable.
+0. The signature of `fun`is `fun(x, *args, **kwargs)`. Ditto for `jac`, when it's a callable.
 1. `method=None` assumes auto-selection of the appropriate method among `['tff', 'dogbox', 'lm']`. Default is 'trf'.
 2. `jac='2-point'` suggests usage of 2-point numerical approximation of Jacobian, another options is '3-point'. For `leastsq` '3-point' and '2-point' will work the same way (perhaps with the warning about that). Allowed values are 2-point,3-point or a callable.
 3. `max_nfev=None` suggests default value for each algorithm.
