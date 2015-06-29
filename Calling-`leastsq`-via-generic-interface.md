@@ -10,6 +10,8 @@ least_squares(fun, x0, bounds=(None, None), method='trf', jac='2-point',
 
 Default parameters for `kwargs` and `options` might be `{}` or `None`. Either way is fine.
 
+Suggestion to change `bounds=(-np.inf, np.inf)` and also allow setting all bounds to the same value (broadcasting), like `bounds=(1.0, 2.0)` for arbitrary number of variables. In this case changing `None` to `np.inf` will eliminate special `None` case. ("Special cases aren't special enough to break the rules.")
+
 Here are some explanations: 
 
 0. The signature of `fun`is `fun(x, *args, **kwargs)`. Ditto for `jac`, when it's a callable.
