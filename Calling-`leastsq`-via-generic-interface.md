@@ -30,10 +30,14 @@ Another point to consider is what `least_squares` returns. Obviously, we want it
 4. `obj_value` - no problem to compute.
 5. `optimality` - having `jac` and `fun` easy to compute.
 6. `active_mask` - all zeros for unbounded problem.
-7. `nfev`, `njev` - returned by MINPACK.
-8. `nit` - not returned by MINPACK, set to -1 or None.
-9. `status` - returned by MINPACK. We should translate it to one of the standard statuses returned by `least_squares`, it's not hard to do.
-10. `success` - derived from status. I think we can drop `success` completely (or keep, not a big deal).
-11. `message` - again return one of the standard unified messages based on status.
+7. `nfev`- returned by MINPACK. MINPACK counts calls of a function done for numerical Jacobian approximation. We decided not to take this approach in our algorithms.
+8. `njev` -  returned with analytical Jacobian only (from `lmder`, not `lmdif`). Set to None when analytical `jac` is not provided.
+9. `nit` - not returned by MINPACK. Decided not to return this parameter for any of the algorithms algorithm.
+10. `status` - returned by MINPACK. We should translate it to one of the standard statuses returned by `least_squares`, it's not hard to do.
+11. `success` - derived from status. Decided to keep this parameter
+12. `message` - again return one of the standard unified messages based on status.
 
-`leastsq` also returns the inverse of `J.T.dot(J)`. It is a covariance matrix of `x` in a linear approximation ``J*dx = dy``, assuming that `y` has identity covariance matrix (multiply it by `sigma**2` if all `y_i` have std of `sigma`). It's not connected to optimization algorithms and not always doable (consider big sparse matrices, which will appear here hopefully soon). So we can probably add this to `OptimizeResult` for MINPACK only (or not). The suggested name is `x_covariance`.
+`leastsq` also returns the inverse of `J.T.dot(J)`. It is a covariance matrix of `x` in a linear approximation ``J dx ~ dy`` (in least-squares sense), assuming that `y` has identity covariance matrix (multiply it by `sigma**2` if all `y_i` have std of `sigma`). It's not connected to optimization algorithms and not always doable (consider big sparse matrices, which will appear here hopefully soon). 
+This parameter is returned for `method='lm'`
+
+So we can probably add this to `OptimizeResult` for MINPACK only (or not). The suggested name is `x_covariance`.
