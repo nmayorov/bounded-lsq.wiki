@@ -13,7 +13,7 @@ Here are some explanations:
 
 0. The signature of `fun`is `fun(x, *args, **kwargs)`. Ditto for `jac`, when it's a callable.
 1. `jac='2-point'` suggests usage of 2-point numerical approximation of Jacobian, another options is '3-point'. For `leastsq` '3-point' and '2-point' will work the same way (perhaps with the warning about that). Allowed values are '2-point', '3-point' or a callable.
-2. Broadcasting is allowed for bounds. You can use a single number to set all lower/upper bounds to the same number. Note, that `bounds=(-np.inf, np.inf)` falls within the standard bounds setting, it's not a special case.
+2. Broadcasting is allowed for bounds. You can use a single number to set all lower/upper bounds to the same number. Note, that `bounds=(-np.inf, np.inf)` falls within the standard bounds setting, it's not a special case. When `method='lm'` and some of the bounds are finite the error is raised.
 3. `jac='2-point'` suggests usage of 2-point numerical approximation of Jacobian, another options is '3-point'. For `leastsq` '3-point' and '2-point' will work the same way (perhaps with the warning about that). Allowed values are '2-point', '3-point' or a callable.
 4. `method='trf'`, other options are 'dogbox' and 'lm'. When we extend algorithms to work with sparse inputs, then we will introduce method selection logic and change default to `method=None` (as we decided not to use 'auto' word).
 5. `max_nfev=None` suggests default value for each algorithm.
