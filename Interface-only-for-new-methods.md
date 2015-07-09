@@ -13,6 +13,7 @@ New parameters here:
 
 1. `tr_solver : {None, 'exact', 'lsmr'}`. Determines the trust-region subproblem solver. If `None` it is set to `'exact'` for dense Jacobian and `'lsmr'` for sparse (determined after the first call).
 2. `jac_sparsity` : array_like or sparse matrix. Determines sparsity structure of Jacobian for faster finite differencing (if `jac` is not provided). If None then dense differencing will be used. If set, triggers `tr_solver` to be `lsmr` if it was `None` originally.
+
 **Q:** can one use a LinrearOperator for the Jacobian instead of this matrix of indicators?
 Will need to carefully work out possible combinations of parameters (exact solver + sparse jacobian, etc)
 
