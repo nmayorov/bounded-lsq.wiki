@@ -22,8 +22,13 @@ New parameters here:
   1. If `tr_solver` is set explicitly, then the algorithm follows a user's choice. But if `tr_solver='exact'` and `jac` returns sparse matrix, it is converted to a dense array and a warning is raised, and if `jac` returns `LinearOperator` --- error is raised.
   2. If `tr_solver` is None, then if `jac` returns dense array on the first iteration, then `'exact'` solver is chosen. If `jac` returns sparse matrix or `LinearOperator` then `lsmr` solver is chosen.
 
+EB: Maybe keep it as simple as possible, and get rid of tr_solver=None. Also jac_sparsity: can one just require a LinearOperator for jac and avoid jac_sparsity altogether?
+
 3. `tr_options` : dict. Keyword parameters passed to [lsmr](http://docs.scipy.org/doc/scipy-dev/reference/generated/scipy.sparse.linalg.lsmr.html#scipy.sparse.linalg.lsmr). Some options of `lsmr` shouldn't be changed usually, but I think it's fine to give the full access. It's reasonable to change this parameter to `lsmr_tol` (float), which affects `atol` and `btol`, but changing `maxiter` also can be useful (and even `damp`). I prefer `lsmr_options` dict.
 EB: suggest renaming to ``tr_options`` or similar. The usage is similar to ``**options``. NM: `lsmr_options` is more explicit, otherwise it's not clear what to put in this dict. And the connection is still here: `tr_solver='lsmr', lsmr_options={btol=1e-10}`.
+
+EB: and then three years down the line somebody adds a new large-scale method which is alternative to LSMR...
+
 
 Note that all parameters listed are relevant for both `'trf'` and `'dogbox'`.
 
