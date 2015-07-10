@@ -6,7 +6,7 @@ The suggested interface:
 least_squares(fun, x0, jac='2-point', bounds=(-np.inf, np.inf),
               method='trf', ftol=EPS**0.5, xtol=EPS**0.5, gtol=EPS**0.5,
               max_nfev=None, scaling=1.0, diff_step=None, tr_solver=None,
-              jac_sparsity=None, tr_options={}, args=(), kwargs={}, options=None):
+              jac_sparsity=None, lsmr_options={}, args=(), kwargs={}, options=None):
 ```
 
 New parameters here:
@@ -23,7 +23,7 @@ New parameters here:
   2. If `tr_solver` is None, then if `jac` returns dense array on the first iteration, then `'exact'` solver is chosen. If `jac` returns sparse matrix or `LinearOperator` then `lsmr` solver is chosen.
 
 3. `tr_options` : dict. Keyword parameters passed to [lsmr](http://docs.scipy.org/doc/scipy-dev/reference/generated/scipy.sparse.linalg.lsmr.html#scipy.sparse.linalg.lsmr). Some options of `lsmr` shouldn't be changed usually, but I think it's fine to give the full access. It's reasonable to change this parameter to `lsmr_tol` (float), which affects `atol` and `btol`, but changing `maxiter` also can be useful (and even `damp`). I prefer `lsmr_options` dict.
-EB: suggest renaming to ``tr_options`` or similar. The usage is similar to ``**options``. NM: I think `lsmr_options` will be more explicit, otherwise it's not what to put in this dict.
+EB: suggest renaming to ``tr_options`` or similar. The usage is similar to ``**options``. NM: `lsmr_options` is more explicit, otherwise it's not clear what to put in this dict. And the connection is still here: `tr_solver='lsmr', lsmr_options={btol=1e-10}`.
 
 Note that all parameters listed are relevant for both `'trf'` and `'dogbox'`.
 
