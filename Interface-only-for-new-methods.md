@@ -24,11 +24,14 @@ New parameters here:
 
 EB: Maybe keep it as simple as possible, and get rid of tr_solver=None. Also jac_sparsity: can one just require a LinearOperator for jac and avoid jac_sparsity altogether?
 
+NM: Yes, we can drop `None`, if you think it's better. About `jac_sparsity`, I think there is some misunderstanding here. It is enhancement (crucial for sparse large-scale) for finite differencing (when `jac` is `'2-point'` or `'3-point'`), so your question should be: can we disable '`2-point`' and '`3-point`'? We can, but then the burden of doing computations will fall on a user and it's no good.
+
 3. `tr_options` : dict. Keyword parameters passed to [lsmr](http://docs.scipy.org/doc/scipy-dev/reference/generated/scipy.sparse.linalg.lsmr.html#scipy.sparse.linalg.lsmr). Some options of `lsmr` shouldn't be changed usually, but I think it's fine to give the full access. It's reasonable to change this parameter to `lsmr_tol` (float), which affects `atol` and `btol`, but changing `maxiter` also can be useful (and even `damp`). I prefer `lsmr_options` dict.
 EB: suggest renaming to ``tr_options`` or similar. The usage is similar to ``**options``. NM: `lsmr_options` is more explicit, otherwise it's not clear what to put in this dict. And the connection is still here: `tr_solver='lsmr', lsmr_options={btol=1e-10}`.
 
 EB: and then three years down the line somebody adds a new large-scale method which is alternative to LSMR...
 
+NM: Good point. I think you are right, we can explain what options are expected for each `tr_solver` (give the link to `lsmr`). But please think about it some more.
 
 Note that all parameters listed are relevant for both `'trf'` and `'dogbox'`.
 
